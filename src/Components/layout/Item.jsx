@@ -6,7 +6,7 @@ export default function Item({ producto }) {
   return (
     <article className="item">
       <Link to={`/producto/${id}`} className="item__imagen-link">
-        <img src={imagen} alt={nombre} loading="lazy" />
+        <img src={imagen} alt={nombre} loading="lazy" referrerPolicy="no-referrer"/>
       </Link>
       <div className="item__info">
         <span className="item__categoria">{categoria.replace('-', ' ')}</span>

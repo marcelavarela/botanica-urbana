@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
+import { collection, getDocs } from 'firebase/firestore'
+import { db } from '../../firebase/config'
 import Item from './Item'
 
 export default function ItemListContainer() {
@@ -12,18 +14,24 @@ export default function ItemListContainer() {
   const categoriaActiva = searchParams.get('categoria') || 'todas'
 
   useEffect(() => {
-    setCargando(true)
-    fetch('/productos.json')
-      .then((res) => {
-        if (!res.ok) throw new Error('No se pudo cargar el catálogo')
-        return res.json()
-      })
-      .then((data) => {
-        setProductos(data)
+    const traerProductos = async () => {
+      setCargando(true)
+      try {
+        const snapshot = await getDocs(collection(db, 'Productos'))
+        const lista = snapshot.docs
+          .map((doc) => ({ ...doc.data(), id: doc.id }))
+          .sort((a, b) => Number(a.id) - Number(b.id))
+        setProductos(lista)
         setError(null)
-      })
-      .catch((err) => setError(err.message))
-      .finally(() => setCargando(false))
+      } catch (err) {
+        console.error(err)
+        setError('No se pudo cargar el catálogo')
+      } finally {
+        setCargando(false)
+      }
+    }
+
+    traerProductos()
   }, [])
 
   const productosFiltrados = useMemo(() => {
@@ -62,6 +70,7 @@ export default function ItemListContainer() {
       <div className="catalogo__barra">
         <input
           type="search"
+          name="busqueda"
           className="catalogo__buscador"
           placeholder="Buscar una planta por nombre…"
           value={busqueda}
