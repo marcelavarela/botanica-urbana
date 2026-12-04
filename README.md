@@ -38,17 +38,9 @@ Solo este usuario puede ver el Panel y modificar el catálogo.
 
 ## Cómo correr el proyecto en local
 
-1. Clonar el repositorio:
-
-   git clone https://github.com/marcelavarela/botanica-urbana.git
-
-2. Instalar dependencias:
-
-   npm install
-
-3. Iniciar el servidor de desarrollo:
-
-   npm run dev
+1. Clonar el repositorio: `git clone https://github.com/marcelavarela/botanica-urbana.git`
+2. Instalar dependencias: `npm install`
+3. Iniciar el servidor de desarrollo: `npm run dev`
 
 ## Autora
 
